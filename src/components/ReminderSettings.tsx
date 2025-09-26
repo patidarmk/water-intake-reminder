@@ -8,7 +8,7 @@ import { showSuccess, showError } from "@/utils/toast";
 
 const ReminderSettings = () => {
   const [remindersEnabled, setRemindersEnabled] = useLocalStorage<boolean>("reminders-enabled", false);
-  const [interval, setInterval] = useLocalStorage<number>("reminder-interval", 90); // minutes
+  const [interval, setReminderInterval] = useLocalStorage<number>("reminder-interval", 90); // minutes
   const [notificationPermission, setNotificationPermission] = React.useState<NotificationPermission>("default");
 
   React.useEffect(() => {
@@ -41,11 +41,11 @@ const ReminderSettings = () => {
     }
   };
 
-  let reminderInterval: NodeJS.Timeout | null = null;
+  let reminderInterval: number | null = null;
 
   const startReminders = () => {
-    if (reminderInterval) clearInterval(reminderInterval);
-    reminderInterval = setInterval(() => {
+    if (reminderInterval) window.clearInterval(reminderInterval);
+    reminderInterval = window.setInterval(() => {
       if (notificationPermission === "granted") {
         new Notification("HydraFlow Reminder", {
           body: "Time for a sip! Stay hydrated 🌊",
@@ -60,7 +60,7 @@ const ReminderSettings = () => {
 
   const stopReminders = () => {
     if (reminderInterval) {
-      clearInterval(reminderInterval);
+      window.clearInterval(reminderInterval);
       reminderInterval = null;
     }
   };
@@ -93,7 +93,7 @@ const ReminderSettings = () => {
                   key={opt}
                   variant={interval === opt ? "default" : "outline"}
                   size="sm"
-                  onClick={() => setInterval(opt)}
+                  onClick={() => setReminderInterval(opt)}
                 >
                   {opt}
                 </Button>
